@@ -145,7 +145,7 @@ async def _handle_task_retry(
         exc,
     )
     max_retries = annotated_task.max_retries
-    if max_retries is not None and task.request.retries > max_retries:
+    if max_retries is not None and task.request.retries + 1 > max_retries:
         msg = (
             f"Can't retry {task.name}[{task.request.id}] args:{task.request.args}"
             f" kwargs:{task.request.kwargs} max_retries:{max_retries}"
